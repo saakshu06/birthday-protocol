@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Granted: Happy Birthday!</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --terminal-green: #00ff66;
+            --text-color: #c9d1d9;
+            --accent-pink: #ff477e;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        /* Tech Terminal Header */
+        .terminal-header {
+            background-color: #161b22;
+            border: 1px solid var(--terminal-green);
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .blink {
+            animation: blinker 1s linear infinite;
+            color: var(--terminal-green);
+        }
+
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+
+        /* Memories Section */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .memory-grid { grid-template-columns: 1fr; }
+        }
+
+        .memory-card {
+            background: #21262d;
+            border-left: 4px solid var(--accent-pink);
+            padding: 15px;
+            border-radius: 4px;
+            transition: transform 0.2s;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .memory-card h3 {
+            color: var(--accent-pink);
+            margin-top: 0;
+        }
+
+        /* Tech Wish Box */
+        .wish-box {
+            background: #161b22;
+            border: 1px dashed var(--terminal-green);
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .btn-decrypt {
+            background: transparent;
+            border: 1px solid var(--terminal-green);
+            color: var(--terminal-green);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .btn-decrypt:hover {
+            background: var(--terminal-green);
+            color: var(--bg-color);
+            box-shadow: 0 0 10px var(--terminal-green);
+        }
+
+        #secret-message {
+            display: none;
+            margin-top: 20px;
+            color: #fff;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Terminal Header -->
+    <div class="terminal-header">
+        <p>⚡ [SYSTEM]: Initializing Birthday Protocol v20.26...</p>
+        <p>⚡ [STATUS]: Override active. Gift restrictions bypassed successfully.</p>
+        <p>> `Run wish_generator.py`</p>
+        <h1 style="color: var(--terminal-green);">Happy Birthday, Boyfriend! <span class="blink">_</span></h1>
+    </div>
+
+    <!-- Notes & Memories Grid -->
+    <h2 style="color: var(--accent-pink); border-bottom: 1px solid #30363d; padding-bottom: 10px;">// Captured Logs (Our Memories)</h2>
+    <div class="memory-grid">
+        <div class="memory-card">
+            <h3>Log #01: The Beginning</h3>
+            <p>Insert a cute memory here. "Remember when we first met/started talking? It's still my absolute favorite system initialization step."</p>
+        </div>
+        <div class="memory-card">
+            <h3>Log #02: System Favorite</h3>
+            <p>Add another memory here. "That time we went to [Place/Event]. You completely crashed my focus parameters because I couldn't stop looking at you."</p>
+        </div>
+        <div class="memory-card">
+            <h3>Log #03: Inside Joke</h3>
+            <p>Add a funny note or inside joke. "Error 404: Words not found to describe how much you annoy me but how much I love it."</p>
+        </div>
+        <div class="memory-card">
+            <h3>Log #04: The Future</h3>
+            <p>A sweet concluding note. "Looking forward to infinite loops of laughing, traveling, and building things together."</p>
+        </div>
+    </div>
+
+    <!-- Tech-Savvy Wish Box -->
+    <div class="wish-box">
+        <h3>[!] Encrypted Birthday File Detected</h3>
+        <p>He said no gifts, but he didn't say anything about executing secure code.</p>
+        <button class="btn-decrypt" onclick="decryptMessage()">Decrypt Message</button>
+        
+        <div id="secret-message">
+            <p><strong>Decompiled Message:</strong></p>
+            <p>"You are the absolute best part of my life. Since you strictly forbade a physical gift, I decided to code something that takes up exactly 0% physical space but 100% of my heart. I love you, and I hope your new year of life brings you everything you've been working so hard for. Happy Birthday!"</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function decryptMessage() {
+        const msg = document.getElementById('secret-message');
+        msg.style.display = 'block';
+        msg.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
